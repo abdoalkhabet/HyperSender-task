@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Filament\Resources\Trips\Pages;
+
+use App\Filament\Resources\Trips\TripResource;
+use Filament\Actions\DeleteAction;
+use Filament\Resources\Pages\EditRecord;
+
+class EditTrip extends EditRecord
+{
+    protected static string $resource = TripResource::class;
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            DeleteAction::make()
+                ->requiresConfirmation(),
+        ];
+    }
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
+
+    protected function getSavedNotificationTitle(): ?string
+    {
+        return 'Trip updated successfully!';
+    }
+}

@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Filament\Resources\Drivers\Pages;
+
+use App\Filament\Resources\Drivers\DriverResource;
+use Filament\Actions\DeleteAction;
+use Filament\Resources\Pages\EditRecord;
+
+class EditDriver extends EditRecord
+{
+    protected static string $resource = DriverResource::class;
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            DeleteAction::make()
+                ->requiresConfirmation(),
+        ];
+    }
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
+
+    protected function getSavedNotificationTitle(): ?string
+    {
+        return 'Driver updated successfully!';
+    }
+}

@@ -14,7 +14,6 @@ return new class extends Migration
             $table->foreignId('vehicle_id')->references('id')->on('vehicles')->onDelete('cascade');
             $table->timestamps();
 
-            // Performance: Unique constraint + indexes
             $table->unique(['driver_id', 'vehicle_id']);
             $table->index('driver_id');
             $table->index('vehicle_id');

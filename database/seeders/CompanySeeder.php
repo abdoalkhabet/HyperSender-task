@@ -41,7 +41,6 @@ class CompanySeeder extends Seeder
             Company::create($company);
         }
 
-        // Create additional random companies
         Company::factory(7)->create();
 
         // Create some inactive companies for testing

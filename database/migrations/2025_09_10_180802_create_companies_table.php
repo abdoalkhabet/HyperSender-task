@@ -17,7 +17,6 @@ return new class extends Migration
             $table->boolean('is_active')->default(true);
             $table->timestamps();
 
-            // Performance Indexes
             $table->index('is_active');
             $table->index(['is_active', 'created_at']);
         });

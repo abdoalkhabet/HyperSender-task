@@ -23,7 +23,6 @@ class VehicleResource extends Resource
     protected static string|UnitEnum|null $navigationGroup = 'Transportation';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTruck;
-    // protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-truck';
     protected static ?int $navigationSort = 3;
 
     public static function form(Schema $schema): Schema

@@ -21,7 +21,6 @@ class CreateCompany extends CreateRecord
 
     protected function mutateFormDataBeforeCreate(array $data): array
     {
-        // Auto-generate email if not provided
         if (empty($data['email']) && !empty($data['name'])) {
             $data['email'] = strtolower(str_replace(' ', '', $data['name'])) . '@company.com';
         }

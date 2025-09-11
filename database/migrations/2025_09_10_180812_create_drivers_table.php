@@ -20,7 +20,6 @@ return new class extends Migration
             $table->boolean('is_active')->default(true);
             $table->timestamps();
 
-            // Performance Indexes - مهمة جداً للـ Business Logic
             $table->index(['company_id', 'is_active']);
             $table->index(['is_available', 'is_active']);
             $table->index('license_expiry');

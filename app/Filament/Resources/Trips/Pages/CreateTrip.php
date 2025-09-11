@@ -21,7 +21,6 @@ class CreateTrip extends CreateRecord
 
     protected function mutateFormDataBeforeCreate(array $data): array
     {
-        // Auto-calculate end time if not provided
         if (!empty($data['start_time']) && !empty($data['estimated_duration']) && empty($data['end_time'])) {
             $data['end_time'] = \Carbon\Carbon::parse($data['start_time'])
                 ->addMinutes($data['estimated_duration'])

@@ -2,36 +2,17 @@
 
 namespace App\Filament\Pages;
 
-use UnitEnum;
 use BackedEnum;
-use Carbon\Carbon;
-use App\Models\Trip;
 use App\Models\Driver;
 use App\Models\Vehicle;
-// use Filament\Forms\Components\Section;
 use Filament\Pages\Page;
-use Filament\Tables\Table;
-use Filament\Actions\ExportAction;
-use Filament\Tables\Filters\Filter;
 use Filament\Support\Icons\Heroicon;
-// use App\Filament\Pages\Form;
-// use Filament\Tables\Actions\ExportAction;
 use Filament\Forms\Contracts\HasForms;
-use Filament\Tables\Columns\IconColumn;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Contracts\HasTable;
 use Filament\Schemas\Schema;
 use Filament\Schemas\Components\Section;
-// use Filament\Forms\Components\Section;
-
-use Illuminate\Database\Eloquent\Builder;
 use Filament\Forms\Components\DateTimePicker;
-// use Filament\Forms\Form;
 use Filament\Forms\Concerns\InteractsWithForms;
-use Filament\Tables\Concerns\InteractsWithTable;
-// use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
-// use Illuminate\Support\Collection as SupportCollection;
 use Filament\Actions\Action;
 use App\Filament\Widgets\AvailableResourcesStats;
 use App\Filament\Widgets\AvailableResourcesTable;

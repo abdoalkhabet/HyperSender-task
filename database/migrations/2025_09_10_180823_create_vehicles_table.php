@@ -22,7 +22,6 @@ return new class extends Migration
             $table->boolean('is_active')->default(true);
             $table->timestamps();
 
-            // Performance Indexes
             $table->index(['company_id', 'is_active']);
             $table->index(['is_available', 'is_active']);
             $table->index(['company_id', 'is_available', 'is_active']);

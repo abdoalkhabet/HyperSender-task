@@ -51,7 +51,6 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->font('Inter')
             ->brandName('HyperSender Transport')
-            // ->brandLogo(fn () => '<div class="flex items-center text-xl font-bold text-blue-600">🚛 HyperSender</div>')
             ->darkMode(true)
             ->topNavigation()
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
@@ -65,7 +64,6 @@ class AdminPanelProvider extends PanelProvider
                 ActiveTripsTable::class,
                 TripsChart::class,
             ])
-            // ->viteTheme('resources/css/filament/admin/theme.css')
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,

@@ -100,13 +100,13 @@ class ManagerDashboard extends Page implements HasForms
                 $this->hasSearched = true;
 
                 // Update both widgets
-                $this->dispatch('updateStatsWidget', 
+                $this->dispatch('updateStatsWidget',
                     startDate: $this->startDate,
                     endDate: $this->endDate,
                     hasSearched: $this->hasSearched
                 );
 
-                $this->dispatch('updateResourcesTable', 
+                $this->dispatch('updateResourcesTable',
                     startDate: $this->startDate,
                     endDate: $this->endDate,
                     hasSearched: $this->hasSearched

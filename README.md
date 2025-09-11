@@ -142,7 +142,7 @@ database/migrations, factories, seeders
 tests/Feature/CompanyManagementTest.php
 tests/Feature/TripOverlapTest.php
 ```
-<code_block_to_apply_changes_from>
+<>
 ```
 
 - After you paste, replace “Your Name”, LinkedIn, and email with your real details.

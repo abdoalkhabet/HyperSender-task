@@ -11,6 +11,7 @@ use Livewire\Attributes\On;
 
 class AvailableResourcesStats extends StatsOverviewWidget
 {
+    protected static  bool $isDiscovered  = false;
     protected int | string | array $columnSpan = 'full';
 
     public $startDate = null;

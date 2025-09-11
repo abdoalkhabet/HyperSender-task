@@ -16,6 +16,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 class AvailableResourcesTable extends TableWidget
 {
+    protected static  bool $isDiscovered  = false;
     protected int | string | array $columnSpan = 'full';
     protected static ?int $sort = 3;
 

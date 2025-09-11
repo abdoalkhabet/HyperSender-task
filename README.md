@@ -322,7 +322,22 @@ Trip::factory()->create([
 MIT
 
 ---
+## Screenshots
 
+### Dashboard Overview
+![Dashboard with KPIs and Statistics](resources/screenshots/1.png)
+
+### Manager Dashboard - Available Resources
+![Manager Dashboard showing available drivers and vehicles](resources/screenshots/2.png)
+
+### Trip Management Interface
+![Trip management with scheduling and status tracking](resources/screenshots/3.png)
+
+### Theme Customization
+![Theme switcher and color customization options](resources/screenshots/4.png)
+
+### Analytics and Charts
+![Monthly trips overview with interactive charts](resources/screenshots/5.png)
 ## Contact
 - Developer: Abdelrahman Mahmoud
 - LinkedIn: https://www.linkedin.com/in/abdelrahman-el-khabet-6096b7253/

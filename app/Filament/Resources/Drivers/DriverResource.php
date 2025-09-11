@@ -21,7 +21,7 @@ class DriverResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
-    // protected static string|UnitEnum|null $navigationGroup = 'Transportation';
+    protected static string|UnitEnum|null $navigationGroup = 'Transportation';
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUserGroup;
     // protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-user-group';
     protected static ?int $navigationSort = 2;

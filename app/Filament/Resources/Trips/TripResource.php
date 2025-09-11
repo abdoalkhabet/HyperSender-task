@@ -13,13 +13,14 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-
+use UnitEnum;
 class TripResource extends Resource
 {
     protected static ?string $model = Trip::class;
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'origin';
+    protected static string|UnitEnum|null $navigationGroup = 'Transportation';
 
     protected static ?int $navigationSort = 4;
 

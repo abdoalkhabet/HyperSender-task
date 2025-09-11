@@ -20,6 +20,7 @@ class VehicleResource extends Resource
     protected static ?string $model = Vehicle::class;
 
     protected static ?string $recordTitleAttribute = 'license_plate';
+    protected static string|UnitEnum|null $navigationGroup = 'Transportation';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTruck;
     // protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-truck';

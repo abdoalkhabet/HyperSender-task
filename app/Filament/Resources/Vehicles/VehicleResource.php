@@ -11,6 +11,9 @@ use App\Models\Vehicle;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
+use UnitEnum;
+use BackedEnum;
+use Filament\Support\Icons\Heroicon;
 
 class VehicleResource extends Resource
 {
@@ -18,6 +21,8 @@ class VehicleResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'license_plate';
 
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTruck;
+    // protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-truck';
     protected static ?int $navigationSort = 3;
 
     public static function form(Schema $schema): Schema

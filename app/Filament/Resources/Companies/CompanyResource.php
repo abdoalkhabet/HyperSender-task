@@ -11,12 +11,20 @@ use App\Models\Company;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
-
+use UnitEnum;
+use BackedEnum;
+use Filament\Support\Icons\Heroicon;
 class CompanyResource extends Resource
 {
     protected static ?string $model = Company::class;
 
     protected static ?string $recordTitleAttribute = 'name';
+    // protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingOffice;
+
+    // protected static string|UnitEnum|null $navigationGroup = 'Transportation';
+    // protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-building-office';
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingOffice;
+    protected static ?int $navigationSort = 0;
 
     public static function form(Schema $schema): Schema
     {

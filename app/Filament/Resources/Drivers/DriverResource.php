@@ -11,6 +11,9 @@ use App\Models\Driver;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
+use UnitEnum;
+use BackedEnum;
+use Filament\Support\Icons\Heroicon;
 
 class DriverResource extends Resource
 {
@@ -18,8 +21,9 @@ class DriverResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
-    // protected static ?string |BackedEnum|null $navigationGroup = 'Transportation Management';
-
+    // protected static string|UnitEnum|null $navigationGroup = 'Transportation';
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUserGroup;
+    // protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-user-group';
     protected static ?int $navigationSort = 2;
 
     public static function form(Schema $schema): Schema

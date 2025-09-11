@@ -44,7 +44,6 @@ class ManagerDashboard extends Page implements HasForms
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingOffice;
     protected static ?string $navigationLabel = 'Manager Dashboard';
     protected static ?string $title = 'Manager Dashboard';
-    // protected static string|UnitEnum|null $navigationGroup= 'Reports & Analytics';
     protected static ?int $navigationSort = 1;
 
     protected  string $view = 'filament.pages.manager-dashboard';
@@ -56,7 +55,6 @@ class ManagerDashboard extends Page implements HasForms
 
     public function mount(): void
     {
-        // لا نضع قيم افتراضية للتواريخ
         $this->form->fill([]);
     }
 
@@ -99,7 +97,6 @@ class ManagerDashboard extends Page implements HasForms
                 $this->endDate = $this->data['end_date'];
                 $this->hasSearched = true;
 
-                // Update both widgets
                 $this->dispatch('updateStatsWidget',
                     startDate: $this->startDate,
                     endDate: $this->endDate,
@@ -181,7 +178,7 @@ class ManagerDashboard extends Page implements HasForms
         $startDate = $this->startDate ?? now()->startOfDay();
         $endDate = $this->endDate ?? now()->endOfDay();
 
-        // Get available drivers
+
         $availableDrivers = Driver::query()
             ->with('company')
             ->where('is_active', true)
@@ -211,7 +208,6 @@ class ManagerDashboard extends Page implements HasForms
                 ];
             });
 
-        // Get available vehicles
         $availableVehicles = Vehicle::query()
             ->with('company')
             ->where('is_active', true)
@@ -241,7 +237,7 @@ class ManagerDashboard extends Page implements HasForms
                 ];
             });
 
-        // Combine and return as collection
+
         return $availableDrivers->concat($availableVehicles);
     }
 

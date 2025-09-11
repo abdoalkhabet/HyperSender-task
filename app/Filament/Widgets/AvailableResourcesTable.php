@@ -67,27 +67,22 @@ class AvailableResourcesTable extends TableWidget
         return Driver::query()->whereRaw('0 = 1');
     }
 
-    // Override this method to provide custom paginated data
     public function getTableRecords(): Collection|Paginator|CursorPaginator
     {
         if (!$this->hasSearched || !$this->startDate || !$this->endDate) {
             return collect();
         }
 
-        // Get all data first
         $allRecords = $this->getAllRecords();
 
-        // Get current page from request
+
         $currentPage = request()->get('page', 1);
         $perPage = $this->getTableRecordsPerPage();
 
-        // Calculate offset
         $offset = ($currentPage - 1) * $perPage;
 
-        // Get paginated slice
         $items = $allRecords->slice($offset, $perPage)->values();
 
-        // Create paginator
         return new LengthAwarePaginator(
             $items,
             $allRecords->count(),
@@ -102,7 +97,6 @@ class AvailableResourcesTable extends TableWidget
 
     protected function getAllRecords(): Collection
     {
-        // Get drivers
         $drivers = Driver::query()
             ->with('company')
             ->where('is_active', true)
@@ -121,7 +115,6 @@ class AvailableResourcesTable extends TableWidget
                 $driver->details = 'License: ' . $driver->license_number;
             });
 
-        // Get vehicles as fake drivers
         $vehicles = Vehicle::query()
             ->with('company')
             ->where('is_active', true)
@@ -134,7 +127,6 @@ class AvailableResourcesTable extends TableWidget
             })
             ->get()
             ->map(function ($vehicle) {
-                // Create a new Driver instance with vehicle data
                 $fakeDriver = new Driver();
                 $fakeDriver->forceFill([
                     'id' => 'vehicle_' . $vehicle->id,
@@ -147,7 +139,6 @@ class AvailableResourcesTable extends TableWidget
                     'is_available' => true,
                 ]);
 
-                // Add custom attributes
                 $fakeDriver->type = 'Vehicle';
                 $fakeDriver->company_name = $vehicle->company->name ?? 'N/A';
                 $fakeDriver->contact_info = $vehicle->license_plate;
@@ -172,7 +163,6 @@ class AvailableResourcesTable extends TableWidget
         $this->endDate = $endDate;
         $this->hasSearched = $hasSearched;
 
-        // Refresh the table
         $this->dispatch('$refresh');
     }
 }

@@ -60,7 +60,21 @@ class TripForm
                             ->required()
                             ->live()
                             ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->name} - {$record->license_number}")
-                            ->disabled(fn (Get $get) => !$get('company_id')),
+                            ->disabled(fn (Get $get) => !$get('company_id'))
+                            ->helperText(function (Get $get) {
+                                if (!$get('company_id')) {
+                                    return 'Please select a company first';
+                                }
+
+                                $totalDrivers = Driver::where('company_id', $get('company_id'))->count();
+                                $activeDrivers = Driver::where('company_id', $get('company_id'))
+                                    ->where('is_active', true)->count();
+                                $availableDrivers = Driver::where('company_id', $get('company_id'))
+                                    ->where('is_active', true)
+                                    ->where('is_available', true)->count();
+
+                                return "Total: {$totalDrivers} | Active: {$activeDrivers} | Available: {$availableDrivers}";
+                            }),
 
                         Select::make('vehicle_id')
                             ->label('Vehicle')
@@ -76,7 +90,21 @@ class TripForm
                             ->preload()
                             ->required()
                             ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->license_plate} - {$record->year} {$record->make} {$record->model}")
-                            ->disabled(fn (Get $get) => !$get('company_id')),
+                            ->disabled(fn (Get $get) => !$get('company_id'))
+                            ->helperText(function (Get $get) {
+                                if (!$get('company_id')) {
+                                    return 'Please select a company first';
+                                }
+
+                                $totalVehicles = Vehicle::where('company_id', $get('company_id'))->count();
+                                $activeVehicles = Vehicle::where('company_id', $get('company_id'))
+                                    ->where('is_active', true)->count();
+                                $availableVehicles = Vehicle::where('company_id', $get('company_id'))
+                                    ->where('is_active', true)
+                                    ->where('is_available', true)->count();
+
+                                return "Total: {$totalVehicles} | Active: {$activeVehicles} | Available: {$availableVehicles}";
+                            }),
                     ]),
 
                 Grid::make(2)

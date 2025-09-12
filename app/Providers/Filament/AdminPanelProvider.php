@@ -107,6 +107,18 @@ class AdminPanelProvider extends PanelProvider
                         font-size: 0.8rem !important;
                         padding: 0.5rem 0.75rem !important;
                     }
+
+                      .debug-info {
+                        position: fixed;
+                        top: 10px;
+                        right: 10px;
+                        background: rgba(0,0,0,0.8);
+                        color: white;
+                        padding: 10px;
+                        border-radius: 5px;
+                        font-size: 12px;
+                        z-index: 9999;
+                    }
                 </style>'
             );;
     }

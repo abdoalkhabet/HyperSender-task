@@ -93,6 +93,21 @@ class AdminPanelProvider extends PanelProvider
             ->renderHook(
                 'panels::topbar.end',
                 fn () => view('filament.components.theme-switcher')
-            );
+            )->renderHook(
+                'panels::styles.after',
+                fn () => '<style>
+                    * { font-size: .9rem !important; }
+
+                    .fi-topbar {
+                        height: 7.5rem !important;
+                        padding: 0.5rem 3rem !important;
+                    }
+
+                    .fi-nav-item {
+                        font-size: 0.8rem !important;
+                        padding: 0.5rem 0.75rem !important;
+                    }
+                </style>'
+            );;
     }
 }
